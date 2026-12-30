@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Leonida is an independent research project exploring compatibility architecture and a Vulkan renderer for Xbox Series-class systems.">
+  <title>Leonida — Compatibility & Renderer Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Leonida home"><span class="brand-mark">L</span><span>LEONIDA<small>COMPATIBILITY / RENDERER LAB</small></span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav id="primary-nav" aria-label="Primary navigation">
+    <a class="active" href="index.html">Overview</a><a href="docs/architecture.html">Architecture</a><a href="docs/renderer.html">Renderer</a><a href="docs/build.html">Build</a><a href="docs/safety.html">Safety</a><a href="docs/testing.html">Testing</a><a href="docs/contributing.html">Contribute</a>
+  </nav>
+  <a class="top-link" href="https://github.com/lowpowermode03-dev/Leonida-Project" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="eyebrow"><span class="pulse"></span> INDEPENDENT ENGINEERING RESEARCH <span class="mono">/ 001</span></div>
+    <h1>Compatibility is<br><em>an engineering problem.</em></h1>
+    <p class="hero-copy">Leonida documents a lawful, modular approach to compatibility research and graphics-renderer development for Xbox Series-class hardware. It is a community project—not an official Rockstar Games or Microsoft product.</p>
+    <div class="hero-actions"><a class="button primary" href="docs/architecture.html">Explore the architecture <span>↗</span></a><a class="button secondary" href="README.md">Read the README</a></div>
+    <div class="hero-meta"><span>PROJECT STATUS <b class="status">RESEARCH / DOCUMENTATION</b></span><span>PLATFORM TARGET <b>Xbox Series class</b></span><span>GRAPHICS API <b>Vulkan design track</b></span></div>
+    <div class="hero-art" aria-label="Abstract technical architecture illustration">
+      <div class="art-grid"></div><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core">L<span> / RENDER PIPELINE</span></div>
+      <div class="art-label label-a">HOST PLATFORM <b>ABSTRACTION</b></div><div class="art-label label-b">GPU QUEUE <b>SCHEDULING</b></div><div class="art-label label-c">VALIDATION <b>FIRST</b></div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><div><div class="eyebrow">01 / PROJECT SCOPE</div><h2>One project. Clear boundaries.</h2></div><p>Keep the work inspectable, reproducible, and separate from proprietary game content.</p></div>
+    <div class="cards three">
+      <article class="panel"><div class="number">01</div><h3>Compatibility research</h3><p>Define platform-facing interfaces, capability discovery, resource models, and conformance expectations without bundling or reproducing a commercial title.</p><a href="docs/architecture.html">Architecture notes ↗</a></article>
+      <article class="panel"><div class="number">02</div><h3>Renderer engineering</h3><p>Specify a Vulkan-oriented backend, synchronization model, resource lifetime rules, and validation strategy using synthetic test workloads.</p><a href="docs/renderer.html">Renderer design ↗</a></article>
+      <article class="panel"><div class="number">03</div><h3>Transparent process</h3><p>Make build assumptions explicit, gate risky integrations, and require tests and review for every meaningful change.</p><a href="docs/contributing.html">Contribution guide ↗</a></article>
+    </div>
+  </section>
+  <section class="band"><div class="wrap band-inner"><div><div class="eyebrow">02 / ENGINEERING PRINCIPLE</div><h2>Never confuse a design target<br>with a verified capability.</h2></div><p>Every subsystem in this documentation is labelled as <b>implemented</b>, <b>planned</b>, or <b>illustrative</b>. At this starting point, the site describes a proposed architecture; it does not claim GTA VI compatibility or Xbox execution.</p></div></section>
+  <section class="wrap section">
+    <div class="section-head"><div><div class="eyebrow">03 / SYSTEM MAP</div><h2>Layered by responsibility.</h2></div><a class="text-link" href="docs/architecture.html">Full architecture →</a></div>
+    <div class="stack-diagram" role="img" aria-label="Architecture layers from application boundary through compatibility services and renderer backend to platform interfaces">
+      <div class="stack-row"><span>APPLICATION BOUNDARY</span><b>Authorized test harnesses · synthetic workloads</b><small>INPUT / OUTPUT CONTRACTS</small></div>
+      <div class="stack-row"><span>COMPATIBILITY SERVICES</span><b>Capability model · resource mapping · scheduling</b><small>PLATFORM-NEUTRAL</small></div>
+      <div class="stack-row accent"><span>GRAPHICS BACKEND</span><b>Vulkan device · queues · memory · pipelines</b><small>PROPOSED DESIGN</small></div>
+      <div class="stack-row"><span>PLATFORM ADAPTERS</span><b>Documented, authorized operating-system interfaces</b><small>NO BYPASS / NO DRM WORKAROUNDS</small></div>
+    </div>
+  </section>
+  <section class="wrap section docs-index">
+    <div class="section-head"><div><div class="eyebrow">04 / DOCUMENTATION</div><h2>Technical reference.</h2></div><p>Start with the system boundaries, then follow each subsystem into its design notes.</p></div>
+    <div class="doc-list">
+      <a href="docs/architecture.html"><span class="doc-id">DOC 01</span><span><b>Architecture</b><small>Subsystem boundaries, data flow, upstream integrations</small></span><span>↗</span></a>
+      <a href="docs/renderer.html"><span class="doc-id">DOC 02</span><span><b>Vulkan renderer</b><small>Device selection, queues, memory, pipelines, synchronization</small></span><span>↗</span></a>
+      <a href="docs/build.html"><span class="doc-id">DOC 03</span><span><b>Build process</b><small>Toolchain, configuration, reproducible local builds</small></span><span>↗</span></a>
+      <a href="docs/safety.html"><span class="doc-id">DOC 04</span><span><b>Safety & legal boundaries</b><small>Allowed inputs, prohibited content, responsible disclosure</small></span><span>↗</span></a>
+      <a href="docs/testing.html"><span class="doc-id">DOC 05</span><span><b>Testing & validation</b><small>Unit, integration, conformance, performance methodology</small></span><span>↗</span></a>
+      <a href="docs/contributing.html"><span class="doc-id">DOC 06</span><span><b>Contribution workflow</b><small>Issues, branches, review, commits, release notes</small></span><span>↗</span></a>
+    </div>
+  </section>
+  <section class="wrap callout"><div><div class="eyebrow">CONTRIBUTE WITH CARE</div><h2>Build the tooling.<br>Respect the boundary.</h2><p>Contributions should improve independent infrastructure, testability, documentation, and lawful interoperability—not provide proprietary game content or defeat platform protections.</p></div><a class="button primary" href="docs/contributing.html">Contribution workflow ↗</a></section>
+</main>
+<footer class="footer wrap"><a class="brand small-brand" href="index.html"><span class="brand-mark">L</span><span>LEONIDA<small>INDEPENDENT RESEARCH</small></span></a><p>Not affiliated with Rockstar Games, Take-Two Interactive, or Microsoft.</p><p>© 2026 Leonida community project. Documentation only.</p></footer>
+</body></html>

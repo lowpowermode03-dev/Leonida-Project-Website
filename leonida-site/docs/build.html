@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d10"><title>Build process — Leonida</title><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">L</span><span>LEONIDA<small>TECHNICAL DOCUMENTATION</small></span></a><a class="top-link" href="https://github.com/lowpowermode03-dev/Leonida-Project" target="_blank" rel="noopener noreferrer">Repository ↗</a></header><main id="main" class="wrap doc-layout"><aside class="sidebar"><div class="eyebrow">DOCUMENTATION</div><nav aria-label="Documentation">
+<a href="../index.html">Overview</a><a href="architecture.html">Architecture</a><a href="renderer.html">Vulkan renderer</a><a href="build.html">Build process</a><a href="safety.html">Safety boundaries</a><a href="testing.html">Tests & validation</a><a href="contributing.html">Contributing</a></nav></aside><article class="doc-content"><div class="doc-kicker">TECHNICAL NOTE / 03</div><h1>Build process</h1><p class="lead">A reproducible, host-first build workflow. Target-specific compilation is intentionally gated on documented and authorized toolchain access.</p><input class="search-box" type="search" placeholder="Filter sections in this document…" aria-label="Search document sections" data-doc-search><p class="search-results" data-search-results>Search this document</p>
+<div class="note"><p><b>Status:</b> The commands below are a starter workflow for the documentation and host-side test harness. They do not build or run GTA VI, and they do not provide an Xbox SDK or platform bypass.</p></div>
+<section data-searchable><h2>Baseline toolchain</h2><ul><li>Git 2.40 or newer</li><li>CMake 3.25 or newer</li><li>A C++20 compiler (Clang 16+, GCC 13+, or MSVC 2022)</li><li>Python 3.10+ for helper scripts, if used</li><li>Vulkan SDK for host renderer development and validation</li></ul><p>Pin exact versions in CI and record compiler, SDK, driver, and operating-system details in test artifacts.</p></section>
+<section data-searchable><h2>Repository setup</h2><pre>git clone https://github.com/lowpowermode03-dev/Leonida-Project.git
+cd Leonida-Project
+
+# Inspect project configuration before building
+git status --short
+cmake --version
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel</pre><p>These are conventional CMake commands. They will work only after a CMake project and its declared dependencies exist in the repository. This documentation site itself is static and does not require a build step.</p></section>
+<section data-searchable><h2>Suggested CMake layout</h2><pre>/
+  CMakeLists.txt
+  cmake/
+  include/leonida/
+  src/core/
+  src/renderer/
+  src/platform/
+  tests/unit/
+  tests/integration/
+  docs/
+  tools/</pre><p>Keep generated output in <code>build/</code>. Do not commit compiler outputs, local SDK paths, credentials, or proprietary platform files.</p></section>
+<section data-searchable><h2>Build profiles</h2><div class="table-wrap"><table><thead><tr><th>Profile</th><th>Purpose</th><th>Expected behavior</th></tr></thead><tbody><tr><td>Debug</td><td>Fast iteration and diagnostics</td><td>Assertions and validation enabled</td></tr><tr><td>Release</td><td>Optimized host build</td><td>Deterministic configuration, symbols retained separately</td></tr><tr><td>Sanitized</td><td>Memory and undefined behavior checks</td><td>ASan/UBSan where supported</td></tr><tr><td>CI</td><td>Repeatable automation</td><td>Warnings, tests, license and dependency checks</td></tr></tbody></table></div></section>
+<section data-searchable><h2>Reproducibility checklist</h2><ul><li>Pin dependencies by release or commit hash.</li><li>Record compiler and SDK versions.</li><li>Use lockfiles or verified package manifests.</li><li>Build from a clean checkout.</li><li>Store test logs and hashes of generated artifacts.</li><li>Never include game data, signing keys, or private platform SDKs in CI artifacts.</li></ul></section><div class="doc-nav-bottom"><a href="renderer.html">← Vulkan renderer</a><a href="safety.html">Safety boundaries →</a></div></article></main><footer class="footer wrap"><a class="brand small-brand" href="../index.html"><span class="brand-mark">L</span><span>LEONIDA<small>INDEPENDENT RESEARCH</small></span></a><p>Not affiliated with Rockstar Games or Microsoft.</p></footer></body></html>
